@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — The Collection</title>
+  <link rel="stylesheet" href="Styles/base.css">
+  <link rel="stylesheet" href="Styles/Checkout/checkout.css">
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="checkout-page">
+
+    <!-- ── HEADER ── -->
+    <header class="checkout-header">
+      <a href="" class="checkout-logo">The <span>Checkout</span></a>
+      <div class="checkout-steps">
+        <a href="shop.html" class="step done">
+          <div class="step-num">✓</div>
+          <span>Collection</span>
+        </a>
+        <div class="step-connector"></div>
+        <div class="step active">
+          <div class="step-num">2</div>
+          <span>Checkout</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Confirm</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── MAIN GRID ── -->
+    <div class="checkout-grid">
+
+      <!-- LEFT: FORM -->
+      <div class="checkout-form">
+
+        <!-- Contact -->
+        <div class="checkout-card" style="margin-bottom:20px">
+          <div class="card-title">
+            <div class="card-title-icon">👤</div>
+            Contact Information
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="James" data-required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Monroe" data-required>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="james@example.com" data-required>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+44 7700 900000">
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="checkout-card" style="margin-bottom:20px">
+          <div class="card-title">
+            <div class="card-title-icon">📦</div>
+            Shipping Address
+          </div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Street Address</label>
+              <input type="text" placeholder="14 Kensington Gardens" data-required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="London" data-required>
+            </div>
+            <div class="form-group">
+              <label>Postcode / ZIP</label>
+              <input type="text" placeholder="W8 4PT" data-required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Country</label>
+              <select data-required>
+                <option value="" disabled selected>Select country</option>
+                <option>Algeria</option>
+                <option>United Kingdom</option>
+                <option>United States</option>
+                <option>Russia</option>
+                <option>South Korea</option>
+                <option>Egypt</option>
+                <option>UAE</option>
+                <option>Japan</option>
+                <option>France</option>
+                <option>Germany</option>
+                <option>Italy</option>
+                <option>Spain</option>
+                <option>Netherlands</option>
+                <option>Niger</option>
+                <option>Nigeria</option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>Japan</option>
+                <option>India</option>
+                <option>China</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>State / Region</label>
+              <input type="text" placeholder="England">
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-card">
+          <div class="card-title">
+            <div class="card-title-icon">💳</div>
+            Payment
+          </div>
+
+          <!-- Method selector -->
+          <div class="payment-methods">
+            <button class="pay-method active" data-method="card">
+              <span class="pay-icon">💳</span> Card
+            </button>
+            <button class="pay-method" data-method="paypal">
+              <span class="pay-icon">🅿</span> PayPal
+            </button>
+            <button class="pay-method" data-method="apple">
+              <span class="pay-icon">🍎</span> Apple Pay
+            </button>
+            <button class="pay-method" data-method="google">
+              <span class="pay-icon">G</span> Google Pay
+            </button>
+          </div>
+
+          <!-- Card fields -->
+          <div id="cardFields">
+            <div class="form-row full">
+              <div class="form-group">
+                <label>Card Number</label>
+                <div class="input-icon-wrap">
+                  <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" data-required>
+                  <div class="input-card-icons">
+                    <div class="card-icon">VISA</div>
+                    <div class="card-icon">MC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>Name on Card</label>
+                <input type="text" placeholder="James Monroe" data-required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" id="cardExpiry" placeholder="MM/YY" data-required>
+              </div>
+              <div class="form-group">
+                <label>CVC / CVV</label>
+                <input type="text" id="cardCvc" placeholder="•••">
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /payment card -->
+
+      </div><!-- /checkout-form -->
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <div class="order-summary">
+        <div class="checkout-card">
+          <div class="card-title">
+            <div class="card-title-icon">🛍</div>
+            Order Summary
+          </div>
+
+          <!-- Items -->
+          <div id="orderItems" class="order-items"></div>
+
+          <!-- Promo -->
+          <div class="form-section-label">Promo Code</div>
+          <div class="promo-row">
+            <input type="text" id="promoInput">
+            <button class="promo-btn" id="applyPromo">Apply</button>
+          </div>
+          <div id="promoMsg" style="font-size:0.75rem;margin-top:-12px;margin-bottom:16px;min-height:16px"></div>
+
+          <!-- Totals -->
+          <div class="totals">
+            <div class="totals-row">
+              <span>Subtotal</span>
+              <span id="subtotalVal">—</span>
+            </div>
+            <div class="totals-row" id="discountRow" style="display:none">
+              <span>Discount</span>
+              <span id="discountVal" class="discount">—</span>
+            </div>
+            <div class="totals-row">
+              <span>Shipping</span>
+              <span id="shippingVal">—</span>
+            </div>
+            <div class="totals-row total">
+              <span>Total</span>
+              <span id="totalVal" class="total-amount">—</span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <button class="place-order-btn" id="placeOrderBtn">
+            <span>🔒</span> Place Order
+          </button>
+
+          <!-- Trust -->
+          <div class="trust-badges">
+            <div class="trust-item"><span>🔒</span> SSL Secure</div>
+            <div class="trust-item"><span>↩</span> Free Returns</div>
+            <div class="trust-item"><span>✦</span> Insured</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /checkout-grid -->
+  </div><!-- /checkout-page -->
+
+  <!-- ── SUCCESS OVERLAY ── -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <div class="success-icon">✦</div>
+      <div class="success-title">Order Placed</div>
+      <p class="success-sub">Thank you for your purchase. You'll receive a confirmation email shortly with your tracking
+        details.</p>
+      <div class="success-order-num" id="orderNum"></div>
+      <br>
+      <a href="shop.html#productGrid"><button class="success-btn js-success-btn" id="continueShopping">Continue
+          Shopping</button></a>
+    </div>
+  </div>
+
+  <script type="module" src="scripts/checkout.js"></script>
+</body>
+
+</html>
