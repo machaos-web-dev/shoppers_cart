@@ -5,9 +5,11 @@ import { themeToggle } from "./utils/themeToggle.js";
 import { initSpotlight } from "./Collections/spotlight.js";
 import { initGrid } from "./Collections/grid.js";
 
+import { withLoader } from "./utils/loader.js";
+
 const init = async () => {
 
-  await loadProductFetch();
+  await withLoader(loadProductFetch);
 
   glowEffect();
   cartFrontend();

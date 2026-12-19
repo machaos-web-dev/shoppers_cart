@@ -24,10 +24,6 @@ export function themeToggle() {
                     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                 </svg>
             `;
-        setTimeout(() => {
-            const active = document.querySelector('.nav-btn.active');
-            if (active) updatePill(active);
-        }, 100);
     });
 
     // Set dark as default

@@ -139,11 +139,10 @@ export const products = []
 ]; */
 
 export const loadProductFetch = async () => {
-  try {
-    const response = await fetch('https://shoppers-cart-backend.onrender.com/jb/products');
-    const data = await response.json();
-    products.push(...data);
-  } catch (err) {
-    console.error('Failed to load products:', err);
-  }
+  const response = await fetch('https://shoppers-cart-backend.onrender.com/jb/products', {
+    signal: AbortSignal.timeout(90000)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  products.push(...data);
 };

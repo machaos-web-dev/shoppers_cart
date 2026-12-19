@@ -4,9 +4,13 @@ import { cartFrontend } from "./utils/cartFrontend.js";
 import { glowEffect } from "./utils/glare.js";
 import { themeToggle } from "./utils/themeToggle.js";
 
+import { withLoader } from "./utils/loader.js";
+import { initHome } from "./utils/home.js";
+
 const init = async () => {
-  await loadProductFetch();
+  await withLoader(loadProductFetch);
   renderProductsField();
+  initHome(products);
 }
 
 init();

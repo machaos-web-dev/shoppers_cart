@@ -1,26 +1,10 @@
 import { products } from "./Products.js";
 
 export let cart = JSON.parse(localStorage.getItem('cart'));
-if (!cart) {
-    cart = [
-        {
-            id: "1",
-            name: "Dusk Reading Lamp",
-            image: "Images/Products/dusk-reading-lamp.jpg",
-            category: "Home",
-            price: 5,
-            qty: 1
-        },
-        {
-            id: "2",
-            name: "Machaos white body spray",
-            image: "Images/Products/White-Perfume.png",
-            category: "Accessories",
-            price: 49,
-            qty: 2
-        }
-    ]
-};
+
+cart = Array.isArray(cart)
+    ? cart.filter(c => c && c.name && Number.isFinite(Number(c.price)) && c.qty > 0)
+    : [];
 
 function saveToStorage() {
     localStorage.setItem('cart', JSON.stringify(cart))
@@ -68,7 +52,7 @@ export function updateCartUI() {
     cart.forEach((c) => {
         cartHTML += `
             <div class="cart-item" data-id="${c.id}">
-                <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:20px;">${c.name.charAt(0)}</div>
+                <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:20px;">${c.image ? `<img src="${c.image}" alt="" style="width:100%;height:100%;object-fit:contain">` : c.name.charAt(0)}</div>
                 <div class="cart-item-info">
                     <p class="cart-item-name">${c.name}</p>
                     <p class="cart-item-price">$${c.price * c.qty} USD</p>

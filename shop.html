@@ -1,17 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Collection — Shop</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="Styles/base.css">
     <link rel="stylesheet" href="Styles/Shop/shop.css">
     <link rel="stylesheet" href="Styles/Shop/spotlight.css">
     <link rel="stylesheet" href="Styles/Shop/grid.css">
+  <link rel="stylesheet" href="Styles/loader.css">
 </head>
 
-<body>
+<body class="is-loading">
+  <div id="loader" role="status">
+    <div class="loader-mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h3.500l3 12h11l3-9H11"/><circle cx="14" cy="25" r="1.500"/><circle cx="22" cy="25" r="1.500"/></svg>
+    </div>
+    <p class="loader-brand">Shoppers Cart</p>
+    <p class="loader-msg" id="loaderMsg">Loading products</p>
+    <button type="button" class="loader-retry" id="loaderRetry" hidden>Try again</button>
+  </div>
+
     <!-- Animated background -->
     <div class="bg-blobs">
         <div class="blob blob-1"></div>

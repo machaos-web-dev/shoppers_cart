@@ -1,0 +1,11 @@
+body.is-loading { overflow: hidden; }
+body.is-loading > :not(#loader) { visibility: hidden; }
+#loader { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 2rem; text-align: center; background: var(--bg); }
+.loader-mark { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+.loader-mark::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+.loader-mark svg { width: 44px; height: 44px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.loader-brand { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--accent); }
+.loader-msg { font-size: 14px; color: var(--text-muted); }
+.loader-retry { padding: 12px 28px; border: 0; border-radius: 99px; background: var(--accent); color: var(--bg); cursor: pointer; }
+.loader-retry[hidden], #loader.failed .loader-mark::before { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
